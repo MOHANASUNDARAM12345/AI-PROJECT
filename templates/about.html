@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="section narrow">
+    <h1>About CampusSphere AI</h1>
+    <p>CampusSphere AI is a College FAQ Helper developed as a Day 1–12 learning project by a
+       2nd-year B.Tech Information Technology student. Its purpose is simple: give students one
+       trustworthy place to ask common college questions, with answers drawn only from an
+       approved FAQ knowledge base.</p>
+
+    <h2>What it does</h2>
+    <ul class="feature-list">
+        <li>Answers questions about the college, departments, library, transport, hostel,
+            training &amp; placement, examinations, admission and contact details.</li>
+        <li>Returns a clear “information not available” message for unknown questions
+            instead of inventing an answer.</li>
+        <li>Presents the same verified information as browsable college-information pages.</li>
+    </ul>
+
+    <h2>Technologies used</h2>
+    <ul class="feature-list">
+        <li>Python 3.14 with Flask 3.1.3 (<code>web_app.py</code>), <code>python-dotenv</code> and <code>requests</code></li>
+        <li>Rule-based FAQ matching in <code>chatbot_logic.py</code>; approved facts in <code>data/faq.md</code></li>
+        <li>HTML templates with a responsive CSS layout; small JavaScript for suggested questions</li>
+        <li>Learning experiments kept separately: machine learning, a rule-based CLI bot and an agent demo with human approval</li>
+    </ul>
+
+    <h2>Learning objectives</h2>
+    <p>Build, test and document a real web application stage by stage — Python fundamentals,
+       files and functions, Git hygiene, machine-learning basics, Flask forms, grounded and
+       honest AI answers, secret management, agent approval patterns, and product/software
+       life cycles. See <code>docs/learning-log/</code> for the day-by-day record with real
+       test results.</p>
+</section>
+{% endblock %}

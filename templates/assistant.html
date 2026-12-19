@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}AI Assistant{% endblock %}
+{% block content %}
+<section class="section assistant-section">
+    <h1>AI Assistant</h1>
+    <p class="section-lead">Ask about the college. Answers come only from the approved FAQ
+       knowledge base — unknown questions return a clear “not available” message.</p>
+
+    <div class="chat-panel">
+        <div class="messages" aria-live="polite">
+            {% if not question and not answer %}
+            <div class="message bot-message">
+                <p class="message-who">CampusSphere AI</p>
+                <p>Hello! Ask me about the library, bus, hostel, placements,
+                   examinations, admissions or the college itself.</p>
+            </div>
+            {% endif %}
+            {% if question %}
+            <div class="message user-message">
+                <p class="message-who">You</p>
+                <p>{{ question }}</p>
+            </div>
+            {% endif %}
+            {% if answer %}
+            <div class="message bot-message">
+                <p class="message-who">CampusSphere AI</p>
+                <pre>{{ answer }}</pre>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="suggestions" aria-label="Suggested questions">
+            <span>Suggested:</span>
+            <button type="button" class="chip" data-question="What are the library facilities?">Library facilities</button>
+            <button type="button" class="chip" data-question="Bus pass details">Bus pass details</button>
+            <button type="button" class="chip" data-question="Hostel facilities">Hostel facilities</button>
+            <button type="button" class="chip" data-question="Admission information">Admission</button>
+            <button type="button" class="chip" data-question="Training and placement">Placements</button>
+        </div>
+
+        <form class="chat-form" action="/chat" method="POST">
+            <label class="visually-hidden" for="question">Your question</label>
+            <input type="text" id="question" name="question" required maxlength="200"
+                   placeholder="Ask your question…" value="{{ question or '' }}" autocomplete="off">
+            <button type="submit">Ask</button>
+        </form>
+        <p class="form-hint">Tip: one topic per question works best (for example, “bus timings”).</p>
+    </div>
+</section>
+{% endblock %}

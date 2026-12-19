@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CampusSphere AI – Intelligent College Information Assistant. Your Campus. Your Information. One Intelligent Assistant.">
+    <title>{% block title %}CampusSphere AI{% endblock %} · CampusSphere AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">CS</span>
+            <span class="brand-text">
+                <strong>CampusSphere AI</strong>
+                <small>Intelligent College Information Assistant</small>
+            </span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/assistant">AI Assistant</a>
+            <a href="/info">College Information</a>
+            <a href="/features">Features</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p><strong>CampusSphere AI</strong> — Your Campus. Your Information. One Intelligent Assistant.</p>
+        <p>Answers use approved FAQ information only. For official updates visit
+           <a href="https://jjcet.ac.in/" target="_blank" rel="noopener">jjcet.ac.in</a>.</p>
+    </footer>
+    <script src="{{ url_for('static', filename='js/chat.js') }}" defer></script>
+</body>
+</html>

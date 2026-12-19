@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">J.J. College of Engineering and Technology · Tiruchirappalli</p>
+    <h1>Your Campus. Your Information.<br>One Intelligent Assistant.</h1>
+    <p class="hero-lead">CampusSphere AI answers college questions — library, bus, hostel,
+       placements, examinations and admissions — using approved FAQ information only.
+       If an answer is not verified, it says so instead of guessing.</p>
+    <form class="hero-search" action="/chat" method="POST" role="search">
+        <label class="visually-hidden" for="hero-question">Ask about the college</label>
+        <input type="text" id="hero-question" name="question" required maxlength="200"
+               placeholder="Example: Bus pass details">
+        <button type="submit">Ask Assistant</button>
+    </form>
+    <p class="hero-note">Try: “Hostel facilities” · “Library services” · “How do I apply for admission?”</p>
+</section>
+
+<section class="section" aria-labelledby="categories-heading">
+    <h2 id="categories-heading">College information, organised</h2>
+    <p class="section-lead">Browse the same verified categories the assistant knows.</p>
+    <div class="card-grid">
+        <a class="card" href="/info#overview"><span class="card-num">01</span><h3>College Overview</h3><p>About JJCET, autonomous status and location.</p></a>
+        <a class="card" href="/info#departments"><span class="card-num">02</span><h3>Departments &amp; Courses</h3><p>Undergraduate, postgraduate and management programmes.</p></a>
+        <a class="card" href="/info#library"><span class="card-num">03</span><h3>Library</h3><p>Borrowing, renewal, digital resources and journals.</p></a>
+        <a class="card" href="/info#transport"><span class="card-num">04</span><h3>Transportation</h3><p>College bus routes, timings and bus passes.</p></a>
+        <a class="card" href="/info#hostel"><span class="card-num">05</span><h3>Hostel</h3><p>Boys’ and girls’ hostel and mess facilities.</p></a>
+        <a class="card" href="/info#placement"><span class="card-num">06</span><h3>Training &amp; Placement</h3><p>Skills training, interviews and career guidance.</p></a>
+        <a class="card" href="/info#examination"><span class="card-num">07</span><h3>Examinations</h3><p>Timetables, internals, notifications and results.</p></a>
+        <a class="card" href="/info#admission"><span class="card-num">08</span><h3>Admission</h3><p>Eligibility, application procedure and documents.</p></a>
+    </div>
+</section>
+
+<section class="section alt" aria-labelledby="how-heading">
+    <h2 id="how-heading">How it works</h2>
+    <ol class="steps">
+        <li><strong>Ask</strong><span>Type a question in your own words — for example “bus pass details”.</span></li>
+        <li><strong>Match</strong><span>The assistant matches your keywords to an approved FAQ category.</span></li>
+        <li><strong>Answer honestly</strong><span>You get the verified answer, or a clear “information not available” with the official website.</span></li>
+    </ol>
+    <p><a class="button" href="/assistant">Open the AI Assistant</a></p>
+</section>
+{% endblock %}

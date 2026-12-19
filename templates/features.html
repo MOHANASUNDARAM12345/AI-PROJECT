@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Features{% endblock %}
+{% block content %}
+<section class="section">
+    <h1>Features</h1>
+    <p class="section-lead">Only features that actually work in this application are listed here.</p>
+    <div class="card-grid">
+        <div class="card static-card"><span class="card-num">01</span><h3>FAQ question answering</h3><p>Ask in your own words (for example “bus pass details”); the assistant matches keywords to an approved FAQ category and returns that verified answer.</p></div>
+        <div class="card static-card"><span class="card-num">02</span><h3>College Information pages</h3><p>Nine browsable categories — overview, departments, library, transport, hostel, placement, examinations, admission and contact — using the same approved facts.</p></div>
+        <div class="card static-card"><span class="card-num">03</span><h3>Suggested questions</h3><p>One-tap prompts on the assistant page for library, bus, hostel, admission and placement topics.</p></div>
+        <div class="card static-card"><span class="card-num">04</span><h3>Honest unknown answers</h3><p>Questions outside the knowledge base return “information not available” with a link to the official college website. Nothing is invented.</p></div>
+        <div class="card static-card"><span class="card-num">05</span><h3>Mobile-friendly layout</h3><p>Responsive pages for phone, tablet and desktop with a skip link, labelled forms and readable contrast.</p></div>
+        <div class="card static-card"><span class="card-num">06</span><h3>CLI + experiments</h3><p>The same knowledge also runs as a terminal chatbot (<code>app.py</code>), alongside documented machine-learning and agent experiments.</p></div>
+    </div>
+    <p class="note-box">Roadmap items are <strong>not</strong> advertised as features: LLM-powered answers (Day 9 grounding test)
+       and richer chat history will appear here only after they are implemented, tested and recorded.</p>
+</section>
+{% endblock %}
