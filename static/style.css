@@ -1,0 +1,127 @@
+/* CampusSphere AI — academic, flat, responsive design.
+   Palette: ink navy + warm amber on off-white. No gradients. */
+:root {
+    --ink: #14304d;
+    --ink-soft: #2c4f73;
+    --amber: #d98a1f;
+    --amber-dark: #b06f13;
+    --paper: #f7f5f0;
+    --card: #ffffff;
+    --line: #ddd6c8;
+    --text: #24303c;
+    --muted: #5b6a77;
+    --good-bg: #eef4fb;
+    --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--paper);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+h1, h2, h3 { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); line-height: 1.25; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); margin: 0 0 .6rem; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); margin: 2rem 0 .6rem; }
+a { color: var(--ink-soft); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 10; }
+.skip-link:focus { left: 0; }
+
+/* Header */
+.site-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 1rem; padding: 1rem clamp(1rem, 4vw, 3rem);
+    background: var(--ink); border-bottom: 4px solid var(--amber);
+}
+.brand { display: flex; align-items: center; gap: .8rem; text-decoration: none; color: #fff; }
+.brand-mark {
+    font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; font-size: 1.05rem;
+    background: var(--amber); color: var(--ink); border-radius: 10px; padding: .55rem .7rem;
+}
+.brand-text { display: flex; flex-direction: column; }
+.brand-text strong { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1.15rem; letter-spacing: .02em; }
+.brand-text small { color: #cfdce9; font-family: "Segoe UI", system-ui, sans-serif; font-size: .78rem; }
+.site-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-family: "Segoe UI", system-ui, sans-serif; font-size: .95rem; }
+.site-nav a { color: #eaf1f8; text-decoration: none; padding: .3rem .1rem; border-bottom: 2px solid transparent; }
+.site-nav a:hover { border-bottom-color: var(--amber); }
+
+/* Hero */
+.hero { padding: clamp(2.5rem, 7vw, 5rem) clamp(1rem, 4vw, 3rem); max-width: 1100px; margin: 0 auto; }
+.eyebrow { font-family: "Segoe UI", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; color: var(--amber-dark); font-weight: 700; }
+.hero-lead { font-size: 1.15rem; max-width: 44rem; color: var(--muted); }
+.hero-search { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.6rem; max-width: 42rem; }
+.hero-search input, .chat-form input {
+    flex: 1 1 16rem; padding: .85rem 1rem; font-size: 1rem; border: 1.5px solid var(--line);
+    border-radius: 12px; background: #fff; font-family: inherit;
+}
+button, .button {
+    font-family: "Segoe UI", system-ui, sans-serif; font-weight: 600; cursor: pointer;
+    background: var(--ink); color: #fff; border: none; border-radius: 12px;
+    padding: .85rem 1.4rem; font-size: 1rem; text-decoration: none; display: inline-block;
+}
+button:hover, .button:hover { background: var(--ink-soft); }
+.hero-note { font-family: "Segoe UI", system-ui, sans-serif; font-size: .9rem; color: var(--muted); }
+
+/* Sections & cards */
+.section { padding: 2.2rem clamp(1rem, 4vw, 3rem) 3rem; max-width: 1100px; margin: 0 auto; }
+.section.alt { max-width: none; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section.alt > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+.section-lead { color: var(--muted); max-width: 46rem; }
+.narrow { max-width: 760px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+.card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.2rem 1.3rem; text-decoration: none; color: var(--text);
+    transition: transform .15s ease, border-color .15s ease;
+}
+a.card:hover { transform: translateY(-3px); border-color: var(--amber); }
+.card h3 { margin: .45rem 0 .35rem; font-size: 1.08rem; }
+.card p { margin: 0; font-size: .95rem; color: var(--muted); }
+.card-num { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; color: var(--amber-dark); font-size: .85rem; letter-spacing: .12em; }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; padding-left: 1.2rem; font-family: "Segoe UI", system-ui, sans-serif; }
+.steps li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; }
+.steps strong { display: block; color: var(--ink); margin-bottom: .3rem; }
+.steps span { color: var(--muted); font-size: .95rem; }
+
+/* Info pages */
+.info-block { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.5rem; margin: 1rem 0; scroll-margin-top: 1rem; }
+.info-block h2 { margin-top: .2rem; font-size: 1.3rem; }
+.note-box { background: #fdf3e1; border-left: 5px solid var(--amber); border-radius: 8px; padding: .8rem 1rem; font-family: "Segoe UI", system-ui, sans-serif; font-size: .95rem; }
+.feature-list { font-family: "Segoe UI", system-ui, sans-serif; }
+
+/* Assistant */
+.chat-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem; margin-top: 1.2rem; }
+.messages { display: flex; flex-direction: column; gap: .8rem; margin-bottom: 1rem; }
+.message { border-radius: 12px; padding: .9rem 1.1rem; max-width: 46rem; font-family: "Segoe UI", system-ui, sans-serif; }
+.message p { margin: .2rem 0; }
+.message pre { margin: 0; white-space: pre-wrap; font-family: inherit; line-height: 1.55; }
+.bot-message { background: var(--good-bg); border-left: 5px solid var(--ink); }
+.user-message { background: #fdf3e1; border-left: 5px solid var(--amber); align-self: flex-end; }
+.message-who { font-weight: 700; color: var(--ink); font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
+.suggestions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-family: "Segoe UI", system-ui, sans-serif; font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
+.chip { background: #fff; color: var(--ink); border: 1.5px solid var(--line); padding: .45rem .9rem; border-radius: 999px; font-size: .9rem; }
+.chip:hover { border-color: var(--amber); background: #fdf3e1; }
+.chat-form { display: flex; flex-wrap: wrap; gap: .6rem; }
+.form-hint { font-family: "Segoe UI", system-ui, sans-serif; font-size: .85rem; color: var(--muted); margin-top: .6rem; }
+
+.site-footer { padding: 1.8rem clamp(1rem, 4vw, 3rem) 2.4rem; border-top: 1px solid var(--line); font-family: "Segoe UI", system-ui, sans-serif; font-size: .92rem; color: var(--muted); }
+.site-footer p { margin: .3rem 0; }
+
+@media (max-width: 640px) {
+    .site-header { flex-direction: column; align-items: flex-start; }
+    .hero-search button, .chat-form button { flex: 1 1 100%; }
+    .user-message { align-self: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+    a.card:hover { transform: none; }
+}
