@@ -38,6 +38,6 @@ The team will work through U1, U2, U3 and U4 in order. Each unit must pass its c
 
 ## 5. Approval
 
-Approved by: Pending
+Approved by: Karthickkumar
 
-Date: Pending
+Date: 23 December 2026
